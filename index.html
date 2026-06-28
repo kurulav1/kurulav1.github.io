@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Väinö Kurula — DevOps &amp; Systems Engineer</title>
+<meta name="description" content="DevOps engineer working across AWS and Azure — cloud reliability, observability, Kubernetes, and IaC. Side projects in distributed compute and LLM inference systems." />
+<meta property="og:title" content="Väinö Kurula — DevOps &amp; Systems Engineer" />
+<meta property="og:description" content="Cloud reliability and observability across AWS and Azure. Systems side projects in distributed compute and LLM inference." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">VK</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#project">CPI</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">DevOps &amp; Systems Engineer · Finland</p>
+      <h1>Väinö Kurula</h1>
+      <p class="lede">
+        I own cloud reliability and observability for high-traffic platforms in finance and
+        telecom — comfortable across the full stack on <strong>AWS</strong> and <strong>Azure</strong>:
+        IaC, Kubernetes, networking, secrets, and CI/CD. On the side I build low-level systems:
+        a distributed compute runtime and a from-scratch LLM inference engine.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#project">View featured project ↓</a>
+        <a class="btn btn-ghost" href="https://github.com/kurulav1" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="mailto:vaino.kurula@hotmail.com">Email</a>
+      </div>
+      <ul class="stat-row">
+        <li><span class="stat-num">MSc</span><span class="stat-label">Computer Science, Aalto</span></li>
+        <li><span class="stat-num">AWS · Azure</span><span class="stat-label">multi-cloud, daily</span></li>
+        <li><span class="stat-num">&lt;30 min</span><span class="stat-label">MTTD/MTTR, down from 2–3 h</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <h2 class="section-title"><span class="hash">#</span> About</h2>
+    <div class="prose">
+      <p>
+        I'm a DevOps engineer at <strong>Capgemini Finland</strong>, currently owning observability and
+        reliability for an insurance management platform that serves hundreds of thousands of customers
+        at a major Finnish bank. My day-to-day spans IaC (AWS CDK, Terraform, ARM/Bicep), Kubernetes
+        (EKS, AKS), identity and networking, secrets management, autoscaling, and cost-aware design.
+      </p>
+      <p>
+        Before that I wrote C++ for industrial image-processing systems at Pixact — including an OPC UA
+        server and the container-based pub/sub architecture that became my MS thesis — and started out
+        across DevOps, CI, and Edge Cloud teams at Nokia. I have an MSc in Computer Science from Aalto
+        University with a minor in Financial Engineering, and I'm Microsoft Certified: Azure Fundamentals.
+      </p>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECT: CPI -->
+  <section id="project" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Featured project</h2>
+    <article class="project-feature">
+      <div class="project-head">
+        <div>
+          <h3>CPI — Cross-Platform LLM Inference Engine</h3>
+          <p class="project-tag">From-scratch C++/CUDA inference for Llama-family models</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://github.com/kurulav1/cpi" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <figure class="shot">
+        <img src="assets/cpi-ui.png" alt="CPI web UI: a dark-themed chat interface streaming a model response with syntax-highlighted code and a rendered markdown table." loading="lazy" />
+        <figcaption>The bundled React/Tailwind web UI — streaming chat with live markdown &amp; code rendering, model hub, and a quantization toggle.</figcaption>
+      </figure>
+
+      <p class="prose">
+        CPI is a local LLM inference engine I built from the ground up — no PyTorch, no llama.cpp. It runs
+        Llama-family models on CPU everywhere and accelerates on CUDA when a toolchain is present, behind an
+        OpenAI-compatible REST API and a packaged web app.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>Custom CUDA kernels</h4>
+          <p>Fused QKV projection, online-softmax decode attention, and CUDA Graphs for steady-state decode to cut per-token launch overhead.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Quantization &amp; KV cache</h4>
+          <p>int4 / int8 weight quantization with a paged KV cache, so an 8B model fits comfortably in consumer VRAM.</p>
+        </div>
+        <div class="feature-card">
+          <h4>OpenAI-compatible API</h4>
+          <p>Drop-in <code>/v1/chat/completions</code> plus streaming NDJSON endpoints, served by a Node bridge with a React/Tailwind UI.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Portable build</h4>
+          <p>Auto-falls back to a CPU-only build with no CUDA; distributable fatbin presets target Turing through Hopper.</p>
+        </div>
+      </div>
+
+      <div class="bench">
+        <p class="bench-title">Measured — Llama-3.1-8B-Instruct, int4, RTX 5090</p>
+        <ul class="bench-stats">
+          <li><span class="bn">~77</span><span class="bl">decode tok/s</span></li>
+          <li><span class="bn">~8 GB</span><span class="bl">peak VRAM (8B int4)</span></li>
+          <li><span class="bn">6.76</span><span class="bl">WikiText-2 ppl (fp16)</span></li>
+          <li><span class="bn">4,096</span><span class="bl">context tested</span></li>
+        </ul>
+      </div>
+
+      <p class="tech-line">
+        <span class="tech">C++</span><span class="tech">CUDA</span><span class="tech">CMake</span>
+        <span class="tech">React</span><span class="tech">Tailwind</span><span class="tech">Node.js</span>
+        <span class="tech">REST</span><span class="tech">CI / MSVC + Linux</span>
+      </p>
+    </article>
+
+    <!-- secondary project -->
+    <article class="project-mini">
+      <div class="project-head">
+        <div>
+          <h3>compute-mesh — Distributed Compute Runtime</h3>
+          <p class="project-tag">Cross-platform C++ runtime for ML workloads</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/kurulav1" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+      <p class="prose">
+        A C++ compute runtime with a local daemon and an HTTP coordinator (SQLite + REST + browser dashboard).
+        CPU and CUDA backends across dense ML primitives (matmul, softmax, GELU, layer norm, AdamW); batch and
+        dependency-graph job submission with lease-based claim semantics, retry/cancel, token auth, and
+        benchmark-driven scheduling. Ships Kubernetes manifests for a stateful coordinator and scaled
+        CPU/GPU workers.
+      </p>
+      <p class="tech-line">
+        <span class="tech">C++</span><span class="tech">CUDA</span><span class="tech">SQLite</span>
+        <span class="tech">REST</span><span class="tech">Docker</span><span class="tech">Kubernetes</span>
+      </p>
+    </article>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Experience</h2>
+    <div class="timeline">
+      <div class="job">
+        <div class="job-when">Oct 2024 — Present</div>
+        <div class="job-body">
+          <h3>DevOps Engineer · Capgemini Finland</h3>
+          <ul>
+            <li>Own observability and reliability for an insurance platform serving hundreds of thousands of customers at a major Finnish bank; restructured monitoring to cut MTTD/MTTR from 2–3 hours to under 30 minutes.</li>
+            <li>Build and run cloud infra across AWS and Azure — CDK &amp; Terraform IaC, EKS &amp; AKS, IAM/Entra ID, VPC/VNet, secrets management, autoscaling, cost-aware design.</li>
+            <li>Delivered a GCP + Kubernetes platform for a large European telecom (Terraform, Helm, custom manifests) that was adopted into production.</li>
+            <li>Technical lead on three LLM-powered apps on Azure AI Foundry / Azure OpenAI: an agentic invoice parser, a RAG talent-search engine, and an LLM database-documentation tool.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="job-when">Jun 2023 — Jun 2024</div>
+        <div class="job-body">
+          <h3>Software Engineer (C++) / Thesis Worker · Pixact</h3>
+          <ul>
+            <li>Designed a container-based publish/subscribe architecture (Kubernetes + MQTT) as the core of my MS thesis, benchmarked on latency and throughput.</li>
+            <li>Built a cross-platform OPC UA server in C++ to replace legacy automation components, improving security, configurability, and scalability.</li>
+            <li>Created an internal configurator tool for the company's flagship product to streamline delivery and customisation.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="job-when">Jan 2020 — Dec 2020</div>
+        <div class="job-body">
+          <h3>Software Development Trainee · Nokia</h3>
+          <ul>
+            <li>Worked across DevOps, CI, internal Linux distribution development, and Edge Cloud teams.</li>
+            <li>Shipped internal tooling for SW fault management and Linux distro maintenance, saving engineers an estimated 2–3 hours/day in overhead.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>AWS</h4>
+        <p>CDK · CloudFormation · IAM · VPC · EKS · EC2 · Lambda · S3 · RDS · Secrets Manager · CloudWatch</p>
+      </div>
+      <div class="skill-cat">
+        <h4>Azure</h4>
+        <p>AKS · Entra ID · VNet · App Service · Key Vault · Azure Monitor · Azure DevOps · AI Foundry · OpenAI</p>
+      </div>
+      <div class="skill-cat">
+        <h4>Infra &amp; Containers</h4>
+        <p>Kubernetes · Docker · Terraform · Helm · GCP · ARM/Bicep</p>
+      </div>
+      <div class="skill-cat">
+        <h4>Observability &amp; Ops</h4>
+        <p>Grafana · Prometheus · Fluentd · CloudWatch · Azure Monitor · alerting · incident response · Linux</p>
+      </div>
+      <div class="skill-cat">
+        <h4>CI/CD &amp; Tooling</h4>
+        <p>GitHub Actions · Azure DevOps Pipelines · Git · CMake · Gradle</p>
+      </div>
+      <div class="skill-cat">
+        <h4>Languages</h4>
+        <p>Python · Go · Bash · C · C++ · JavaScript · Java</p>
+      </div>
+      <div class="skill-cat">
+        <h4>Data &amp; Web</h4>
+        <p>PostgreSQL · MongoDB · Cosmos DB · React · Node.js · Express.js · Spring Boot</p>
+      </div>
+      <div class="skill-cat">
+        <h4>AI / ML (applied)</h4>
+        <p>RAG systems · LLM app development · PyTorch · CUDA</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section">
+    <h2 class="section-title"><span class="hash">#</span> Education &amp; certifications</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>MSc, Computer Science</h3>
+        <p class="edu-school">Aalto University · 2022 — Present</p>
+        <p>Thesis on container-based pub/sub for industrial systems (Kubernetes, MQTT). Coursework in algorithms, cloud &amp; web, generative AI and ML; minor in Financial Engineering.</p>
+      </div>
+      <div class="edu-card">
+        <h3>BSc, Electrical Engineering</h3>
+        <p class="edu-school">Aalto University · 2018 — 2022</p>
+        <p>Major in Electrical Engineering; minor in Industrial Engineering.</p>
+      </div>
+      <div class="edu-card">
+        <h3>Highlights</h3>
+        <p class="edu-school">Selected</p>
+        <ul class="edu-list">
+          <li>54/54 (max) on Aalto's Deep Learning course (PyTorch)</li>
+          <li>Top grade in class — CVA project for Nordea Bank</li>
+          <li>Microsoft Certified: Azure Fundamentals (AZ-900)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <h2 class="section-title"><span class="hash">#</span> Get in touch</h2>
+    <p class="prose">Open to conversations about cloud reliability, platform engineering, and systems work.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:vaino.kurula@hotmail.com">vaino.kurula@hotmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/kurulav1" target="_blank" rel="noopener">github.com/kurulav1</a>
+      <!-- TODO: confirm/replace this LinkedIn URL with your real profile slug -->
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/vaino-kurula/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© <span id="year">2026</span> Väinö Kurula · Built with plain HTML/CSS, hosted on GitHub Pages.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // active-section highlight in nav
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      const a = map.get(e.target.id);
+      if (a && e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
